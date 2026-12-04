@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Mosaic</title>
+<meta name="description" content="A quiet browser tool for pixelating, blurring, or covering parts of an image.">
+<link rel="alternate" hreflang="ja" href="https://tessera.icysamon.com/">
+<link rel="alternate" hreflang="en" href="https://tessera.icysamon.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://tessera.icysamon.com/">
+<link rel="stylesheet" href="/tessera.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.5"/></symbol>
+  <symbol id="i-ell" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="6.5"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M18.5 4.5l1 1-8 8-2-2z"/><path d="M9.5 11.5c-2.5 0-4 1.5-4 4 0 1.5-1 2.5-2 3 3 1 7 .5 8-3"/></symbol>
+  <symbol id="i-erase" viewBox="0 0 24 24"><path d="M8 19h12"/><path d="M4.5 14.5l9-9a2 2 0 012.8 0l2.2 2.2a2 2 0 010 2.8L11 18.5H8.5z"/><path d="M9 10l5 5"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M4 7a2 2 0 012-2h4l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1.5"/><path d="M16 5H6.5A1.5 1.5 0 005 6.5V16"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 010 10h-2"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 7l4 4-4 4"/><path d="M19 11h-9a5 5 0 000 10h2"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><path d="M5 7h14"/><path d="M10 7V5h4v2"/><path d="M7 7l1 12h8l1-12"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18m0 18a9 9 0 1 1 0-18m0 18c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.716 6h17.432M3.284 15h17.432"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m19 9-7 7-7-7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.75 6 6 9-13.5"/></symbol>
+</svg>
+
+<header>
+  <h1>Image Mosaic</h1>
+  <div class="acts">
+    <details class="lang">
+      <summary class="btn"><span class="sr">Language</span><svg class="i gl" aria-hidden="true"><use href="#i-globe"/></svg><span class="cur">English</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+      <div class="menu">
+        <a href="/" hreflang="ja" lang="ja">日本語</a>
+        <a href="/en/" hreflang="en" lang="en" aria-current="true">English<svg class="i" aria-hidden="true"><use href="#i-check"/></svg></a>
+      </div>
+    </details>
+    <button class="btn" id="openBtn"><svg class="i"><use href="#i-open"/></svg><span class="lbl">Open image</span></button>
+    <button class="btn pri" id="saveBtn"><svg class="i"><use href="#i-save"/></svg>Save</button>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+</header>
+
+<main>
+  <aside>
+    <section class="panel">
+      <p class="eb">Tool</p>
+      <h2 class="hd">Selection</h2>
+      <div class="seg" id="tools">
+        <button class="btn" data-t="rect" aria-pressed="true"><svg class="i"><use href="#i-rect"/></svg>Rectangle</button>
+        <button class="btn" data-t="ellipse" aria-pressed="false"><svg class="i"><use href="#i-ell"/></svg>Ellipse</button>
+        <button class="btn" data-t="brush" aria-pressed="false"><svg class="i"><use href="#i-brush"/></svg>Brush</button>
+        <button class="btn" data-t="erase" aria-pressed="false"><svg class="i"><use href="#i-erase"/></svg>Erase</button>
+      </div>
+      <div class="fld hide" id="brushBox">
+        <div class="row"><label for="brush">Brush size</label><span class="cap" id="brushV">40px</span></div>
+        <input type="range" id="brush" min="4" max="200" value="40">
+      </div>
+      <p class="cap" id="toolHint">Drag to frame an area. Hold Shift for a square.</p>
+    </section>
+
+    <section class="panel">
+      <p class="eb">Effect</p>
+      <h2 class="hd">How to cover</h2>
+      <div class="seg s3" id="effects">
+        <button class="btn" data-e="mosaic" aria-pressed="true">Mosaic</button>
+        <button class="btn" data-e="blur" aria-pressed="false">Blur</button>
+        <button class="btn" data-e="fill" aria-pressed="false">Fill</button>
+      </div>
+      <div class="fld" id="strBox">
+        <div class="row"><label for="str" id="strL">Coarseness</label><span class="cap" id="strV"></span></div>
+        <input type="range" id="str" min="5" max="100" value="30">
+      </div>
+      <div class="fld hide" id="colBox">
+        <label class="cap" for="col">Fill color</label>
+        <input type="color" id="col" value="#111827">
+      </div>
+      <p class="cap">Settings apply to every area at once.</p>
+    </section>
+
+    <section class="panel">
+      <p class="eb">History</p>
+      <h2 class="hd">Undo and redo</h2>
+      <div class="btns">
+        <button class="btn" id="undoBtn"><svg class="i"><use href="#i-undo"/></svg>Undo</button>
+        <button class="btn" id="redoBtn"><svg class="i"><use href="#i-redo"/></svg>Redo</button>
+        <button class="btn" id="clearBtn"><svg class="i"><use href="#i-clear"/></svg>Clear</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eb">Export</p>
+      <h2 class="hd">Save the result</h2>
+      <div class="fld">
+        <label class="cap" for="fmt">Format</label>
+        <select id="fmt"><option value="png">PNG (lossless)</option><option value="jpg">JPEG (smaller)</option></select>
+      </div>
+      <div class="btns b2">
+        <button class="btn" id="copyBtn"><svg class="i"><use href="#i-copy"/></svg>Copy</button>
+        <button class="btn" id="save2"><svg class="i"><use href="#i-save"/></svg>Save</button>
+      </div>
+      <p class="cap">Exports at the original image size.</p>
+    </section>
+
+    <section class="panel keyp">
+      <p class="eb">Keys</p>
+      <h2 class="hd">Shortcuts</h2>
+      <div class="keys">
+        <div>Rectangle / Ellipse / Brush / Erase<kbd>R / E / B / X</kbd></div>
+        <div>Brush size<kbd>[ / ]</kbd></div>
+        <div>Undo<kbd>Ctrl Z</kbd></div>
+        <div>Redo<kbd>Ctrl Shift Z</kbd></div>
+        <div>Fit to view<kbd>0</kbd></div>
+      </div>
+    </section>
+  </aside>
+
+  <section class="panel stage" aria-label="Canvas">
+    <div class="bar">
+      <p class="cap" id="meta">Showing a sample image. Open, drop, or paste an image to replace it.</p>
+      <div class="z">
+        <button class="btn" id="cmp" title="Hold to show the original image"><svg class="i"><use href="#i-eye"/></svg>Original</button>
+        <button class="btn" id="zo" aria-label="Zoom out">−</button>
+        <span id="zv">100%</span>
+        <button class="btn" id="zi" aria-label="Zoom in">＋</button>
+        <button class="btn" id="zf">Fit</button>
+      </div>
+    </div>
+    <div class="area" id="area">
+      <div class="wrap" id="wrap"><canvas id="view"></canvas><canvas id="ov"></canvas></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="/tessera.js"></script>
+</body>
+</html>

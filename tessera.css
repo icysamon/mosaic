@@ -1,0 +1,80 @@
+/* VOICE: 静かな道具。icysamon UI に沿い、面の濃淡だけで区切る。
+   IDEA: 写真を置いた作業台。左に道具箱、右に作業面。
+   PICTURE: 開いた画像そのもの。サンプルの会員証が最初から一部モザイク済み。
+   COLOUR and TYPE: グレー階調＋ピンク1色。システムフォント1種、400/500/700。
+   LAYOUT: 64pxヘッダー、768px以上で320px左列＋作業面、未満は作業面→道具の順に積む。 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#242327);--panel:light-dark(rgba(100,116,139,.05),rgba(255,255,255,.05));--panel-h:light-dark(rgba(100,116,139,.1),rgba(255,255,255,.1));
+--ctl:light-dark(#f3f4f6,#1a191c);--field:light-dark(#ffffff,#1a191c);--fline:light-dark(#e5e7eb,rgba(0,0,0,0));
+--text:light-dark(#111827,#f9fafb);--text2:light-dark(#4b5563,#d1d5db);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e5e7eb,rgba(255,255,255,.2));
+--accent:light-dark(#db2777,#f472b6);--on-accent:light-dark(#ffffff,#242327);--danger:light-dark(#b91c1c,#fca5a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/24px ui-sans-serif,system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:10px 12px;border:0;border-radius:4px;background:var(--ctl);color:var(--text2);font:500 14px/20px inherit;font-family:inherit;cursor:pointer;transition:color .15s,background-color .15s,opacity .15s}
+.btn:hover{color:var(--text)}.btn:disabled{opacity:.45;cursor:default}.btn:disabled:hover{color:var(--text2)}
+.pri{background:var(--accent);color:var(--on-accent)}.pri:hover{color:var(--on-accent);opacity:.9}
+.btn svg{width:18px;height:18px}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{height:64px;width:90%;max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+header h1{margin:0;font-size:18px;line-height:28px;font-weight:700;white-space:nowrap}
+header .acts{display:flex;gap:8px}
+@media(max-width:420px){header .lbl{display:none}}
+main{width:90%;max-width:1280px;margin:0 auto 32px;display:grid;gap:16px}
+@media(max-width:600px){main,header{width:calc(100% - 32px)}}
+@media(min-width:768px){main{grid-template-columns:320px minmax(0,1fr);gap:32px;align-items:start}aside{position:sticky;top:16px}}
+aside{display:grid;gap:16px}
+.panel{background:var(--panel);border-radius:6px;padding:20px;display:grid;gap:12px}
+.eb{margin:0;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.hd{margin:-8px 0 0;font-size:18px;line-height:28px;font-weight:700}
+.cap{margin:0;font-size:12px;line-height:16px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg .btn{flex-direction:column;gap:2px;padding:8px 4px;min-height:56px;font-size:12px;line-height:16px}
+.seg .btn svg{width:20px;height:20px}
+.seg .btn[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.row label{font-size:14px;line-height:20px;font-weight:500;color:var(--text2)}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--text)}
+.fld{display:grid;gap:4px}
+select{font:inherit;font-size:16px;color:var(--text);background:var(--field);border:0;box-shadow:inset 0 0 0 1px var(--fline);border-radius:4px;padding:8px 10px;min-height:40px}
+input[type=color]{width:100%;height:40px;padding:4px;border:0;border-radius:4px;background:var(--field);box-shadow:inset 0 0 0 1px var(--fline);cursor:pointer}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btns.b2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.keys{margin:0;display:grid}
+.keys div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:20px;color:var(--text2)}
+.keys div:first-child{border-top:0;padding-top:0}
+kbd{font:inherit;font-size:12px;color:var(--muted);white-space:nowrap}
+.hide{display:none!important}
+@media(max-width:767px){.keyp{display:none}}
+.stage{padding:0;gap:0;height:calc(100dvh - 64px - 32px);min-height:440px;grid-template-rows:auto minmax(0,1fr)}
+@media(max-width:767px){.stage{order:-1;height:62dvh;min-height:360px}}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px}
+.bar .z{display:flex;gap:8px;align-items:center}
+.bar .btn{min-height:36px;padding:8px 10px}
+#zv{font-size:12px;line-height:16px;color:var(--muted);min-width:40px;text-align:center}
+.area{overflow:auto;display:flex;padding:16px;transition:background-color .15s;border-radius:0 0 6px 6px}
+.area.over{background:var(--panel-h)}
+.wrap{position:relative;margin:auto;flex:none;border-radius:6px;overflow:hidden;
+  background:repeating-conic-gradient(var(--panel-h) 0 25%,transparent 0 50%) 0 0/16px 16px}
+.wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ov{touch-action:none;cursor:crosshair}
+#ov.nc{cursor:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 14px;border-radius:4px;font-size:14px;line-height:20px;box-shadow:0 4px 16px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .15s;max-width:calc(100% - 32px)}
+#toast.on{opacity:1}
+/* 言語切り替え: icysamon.com のヘッダーと同じ details メニュー */
+.lang{position:relative}
+.lang summary{list-style:none;gap:6px;font-size:14px;line-height:20px;font-weight:500}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary .chev{width:16px;height:16px;transition:transform .15s}
+.lang[open] summary .chev{transform:rotate(180deg)}
+.lang summary .gl{width:16px;height:16px}
+.lang .menu{position:absolute;right:0;z-index:20;margin-top:8px;width:144px;padding:4px;border-radius:4px;background:var(--ctl);box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);display:grid}
+.lang .menu a{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:4px;font-size:14px;line-height:20px;color:var(--text2);text-decoration:none;transition:color .15s,background-color .15s}
+.lang .menu a:hover{background:light-dark(#ffffff,#2c2b30);color:var(--text)}
+.lang .menu a[aria-current]{font-weight:500;color:var(--text)}
+.lang .menu svg{width:16px;height:16px}
+@media(max-width:420px){.lang summary .cur{display:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
