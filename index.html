@@ -82,16 +82,6 @@
     </section>
 
     <section class="panel">
-      <p class="eb">History</p>
-      <h2 class="hd">やり直し</h2>
-      <div class="btns">
-        <button class="btn" id="undoBtn"><svg class="i"><use href="#i-undo"/></svg>戻す</button>
-        <button class="btn" id="redoBtn"><svg class="i"><use href="#i-redo"/></svg>進む</button>
-        <button class="btn" id="clearBtn"><svg class="i"><use href="#i-clear"/></svg>全消去</button>
-      </div>
-    </section>
-
-    <section class="panel">
       <p class="eb">Export</p>
       <h2 class="hd">書き出し</h2>
       <div class="fld">
@@ -131,6 +121,11 @@
     </div>
     <div class="area" id="area">
       <div class="wrap" id="wrap"><canvas id="view"></canvas><canvas id="ov"></canvas></div>
+    </div>
+    <div class="bar hist" role="group" aria-label="やり直し">
+      <button class="btn" id="undoBtn"><svg class="i"><use href="#i-undo"/></svg>戻す</button>
+      <button class="btn" id="redoBtn"><svg class="i"><use href="#i-redo"/></svg>進む</button>
+      <button class="btn" id="clearBtn"><svg class="i"><use href="#i-clear"/></svg>全消去</button>
     </div>
   </section>
 </main>

@@ -82,16 +82,6 @@
     </section>
 
     <section class="panel">
-      <p class="eb">History</p>
-      <h2 class="hd">Undo and redo</h2>
-      <div class="btns">
-        <button class="btn" id="undoBtn"><svg class="i"><use href="#i-undo"/></svg>Undo</button>
-        <button class="btn" id="redoBtn"><svg class="i"><use href="#i-redo"/></svg>Redo</button>
-        <button class="btn" id="clearBtn"><svg class="i"><use href="#i-clear"/></svg>Clear</button>
-      </div>
-    </section>
-
-    <section class="panel">
       <p class="eb">Export</p>
       <h2 class="hd">Save the result</h2>
       <div class="fld">
@@ -131,6 +121,11 @@
     </div>
     <div class="area" id="area">
       <div class="wrap" id="wrap"><canvas id="view"></canvas><canvas id="ov"></canvas></div>
+    </div>
+    <div class="bar hist" role="group" aria-label="History">
+      <button class="btn" id="undoBtn"><svg class="i"><use href="#i-undo"/></svg>Undo</button>
+      <button class="btn" id="redoBtn"><svg class="i"><use href="#i-redo"/></svg>Redo</button>
+      <button class="btn" id="clearBtn"><svg class="i"><use href="#i-clear"/></svg>Clear</button>
     </div>
   </section>
 </main>
